@@ -51,7 +51,12 @@ export function groupSessionsByDate(sessions: SessionListItem[]): DateGroup[] {
           year: 'numeric',
         });
       }
-      groupKey = sessionDateStart.toISOString().split('T')[0];
+      // Local Y-M-D: UTC date keys merge two local days around spring DST.
+      groupKey = [
+        sessionDateStart.getFullYear(),
+        String(sessionDateStart.getMonth() + 1).padStart(2, '0'),
+        String(sessionDateStart.getDate()).padStart(2, '0'),
+      ].join('-');
     }
 
     if (!groups[groupKey]) {
